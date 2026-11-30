@@ -9,7 +9,7 @@
 
 [[noreturn]] static void _data_abort(const char *file, int line, const char *func, ...) {
   va_list args;
-  va_start(args, func);
+  va_start(args);
 
   const char *message = va_arg(args, const char *);
 

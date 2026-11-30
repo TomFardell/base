@@ -30,7 +30,7 @@ static const char *month_names_short[12] = {"Jan", "Feb", "Mar", "Apr", "May", "
 
 [[noreturn]] static void _date_abort(const char *file, int line, const char *func, ...) {
   va_list args;
-  va_start(args, func);
+  va_start(args);
 
   const char *message = va_arg(args, const char *);
 

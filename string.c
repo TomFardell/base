@@ -16,7 +16,7 @@
 
 [[noreturn]] static void _string_abort(const char *file, int line, const char *func, ...) {
   va_list args;
-  va_start(args, func);
+  va_start(args);
 
   const char *message = va_arg(args, const char *);
 
@@ -112,7 +112,7 @@ String string_prepend(Arena *a, String str, String prefix) {
 
 String string_concat(Arena *a, U64 count, ...) {
   va_list args;
-  va_start(args, count);
+  va_start(args);
 
   Arena strings_arena = arena_init(count * sizeof(String));
   String *strings = arena_alloc_array(&strings_arena, String, count);
@@ -148,7 +148,7 @@ String string_concat_arr(Arena *a, const StringArray str_arr) {
 
 String string_join(Arena *a, String delimiter, U64 count, ...) {
   va_list args;
-  va_start(args, count);
+  va_start(args);
 
   Arena strings_arena = arena_init(count * sizeof(String));
   String *strings = arena_alloc_array(&strings_arena, String, count);
@@ -232,18 +232,23 @@ String string_reverse(Arena *a, String str) {
 }
 
 String string_format(Arena *a, const char *format, ...) {
-  va_list args;
-  va_start(args, format);
+  va_list args1, args2;
+  va_start(args1);
+  va_copy(args2, args1);
 
   // First determine the buffer size required before allocating anything
-  U64 result_len = vsnprintf(NULL, 0, format, args);
-
-  va_start(args, format);  // Need to call this again in order to reuse the args
+  I32 result_len = vsnprintf(nullptr, 0, format, args1);
+  if (result_len < 0) {
+    va_end(args1);
+    va_end(args2);
+    string_abort("Unable to get length of formatted string");
+  }
 
   char *result_str = arena_alloc_array(a, char, result_len + 1);  // Allocate an extra byte for the null terminator
-  vsnprintf(result_str, result_len + 1, format, args);
+  vsnprintf(result_str, result_len + 1, format, args2);
 
-  va_end(args);
+  va_end(args1);
+  va_end(args2);
 
   return string_init(result_str, result_len);
 }

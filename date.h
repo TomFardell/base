@@ -13,7 +13,7 @@
 #include "definitions.h"
 #include "linked_list.h"
 #include "memory.h"
-#include "string.h"
+#include "text.h"
 
 typedef U32 Date;
 #define Datef U32f

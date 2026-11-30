@@ -6,7 +6,7 @@
 
 #include "definitions.h"
 #include "memory.h"
-#include "string.h"
+#include "text.h"
 
 // Takes same args as printf
 #define file_abort(...) statement(_file_abort(__FILE__, __LINE__, __func__, __VA_ARGS__))

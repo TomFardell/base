@@ -10,7 +10,7 @@
 
 #include "linked_list.h"
 #include "memory.h"
-#include "string.h"
+#include "text.h"
 
 // Create a file at the given path, erroring if the file already exists
 void file_create(const char *path);

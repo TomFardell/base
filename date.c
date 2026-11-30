@@ -8,7 +8,7 @@
 #include "definitions.h"
 #include "linked_list.h"
 #include "memory.h"
-#include "string.h"
+#include "text.h"
 
 const Year MIN_YEAR = 1000;
 const Year MAX_YEAR = 2999;

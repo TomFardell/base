@@ -1,5 +1,5 @@
-/*--------*/
-/* String */
+/*------*/
+/* Text */
 /*---------------------------------------------------------------------------------------------------------------*/
 // This module contains a number of methods around strings. In particular, I am using a length-based approach for
 // storing strings, rather than null-terminating them.
@@ -13,8 +13,8 @@
 // allocate the resulting string after each concatenation, so using a string builder should be preferred when the
 // alternative would be numerous calls of concat/append.
 /*---------------------------------------------------------------------------------------------------------------*/
-#ifndef BASE_STRING_H
-#define BASE_STRING_H
+#ifndef BASE_TEXT_H
+#define BASE_TEXT_H
 
 #include <stdarg.h>
 
@@ -98,6 +98,6 @@ String string_builder_get_string(Arena *a, const LinkNode *sb_head);
 // Flatten a string builder into a single cstring
 char *string_builder_get_cstring(Arena *a, const LinkNode *sb_head);
 
-#endif  // BASE_STRING_H
+#endif  // BASE_TEXT_H
 
 // vim: filetype=c :

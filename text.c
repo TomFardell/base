@@ -1,4 +1,4 @@
-#include "string.h"
+#include "text.h"
 
 #include <stdalign.h>
 #include <stdarg.h>

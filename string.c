@@ -353,29 +353,35 @@ LinkNode *string_split(Arena *a, String str, String delimiter) {
 
   if (delimiter.len == 0) {
     StringNode *node = arena_alloc_single(a, StringNode);
-    node->data = string_copy(a, str);
-
+    node->data = str;
     linked_list_push_back(head, &(node->node));
 
     return head;
   }
 
-  for (U64 i = 0, curr_str_len = 0; i <= str.len; ++i) {
-    if ((i == str.len) || string_equals(string_init(str.str + i, delimiter.len), delimiter)) {
-      if (curr_str_len > 0) {
-        StringNode *node = arena_alloc_single(a, StringNode);
-        node->data = string_init_substring(str, i - curr_str_len, i);
-
-        linked_list_push_back(head, &(node->node));
-      }
-
-      curr_str_len = 0;
-      i += delimiter.len - 1;
-
+  U64 l = 0;
+  for (U64 r = delimiter.len; r <= str.len; ++r) {
+    // If the right index isn't pointing at the end of a delimiter, do nothing
+    if (!string_equals(string_init_substring(str, r - delimiter.len, r), delimiter)) {
       continue;
     }
 
-    ++curr_str_len;
+    // Don't add empty strings
+    if (r - l > delimiter.len) {
+      StringNode *node = arena_alloc_single(a, StringNode);
+      node->data = string_init_substring(str, l, r - delimiter.len);
+      linked_list_push_back(head, &(node->node));
+    }
+
+    l = r;
+    r += delimiter.len - 1;
+  }
+
+  // If anything is left over, add it as a final string
+  if (l < str.len) {
+    StringNode *node = arena_alloc_single(a, StringNode);
+    node->data = string_init_substring(str, l, str.len);
+    linked_list_push_back(head, &(node->node));
   }
 
   return head;

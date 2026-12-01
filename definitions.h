@@ -90,9 +90,9 @@ static constexpr F64 E64 = 2.718281828459045;
     U64 count;                            \
   } type##Array
 
-#define KB(n) ((1 << 10) * (n))
-#define MB(n) ((1 << 20) * (n))
-#define GB(n) ((1 << 30) * (n))
+#define KB(n) ((I64)(1 << 10) * (n))
+#define MB(n) ((I64)(1 << 20) * (n))
+#define GB(n) ((I64)(1 << 30) * (n))
 
 #define min(x, y) (((x) < (y)) ? (x) : (y))
 #define max(x, y) (((x) > (y)) ? (x) : (y))

@@ -40,26 +40,27 @@ Arena arena_init(U64 size) {
       .capacity = size,
   };
 
-  if (!a.base_pos) {
-    memory_abort("Error allocating arena of size %" U64f " bytes\n", size);
+  if (a.capacity > 0 && !a.base_pos) {
+    memory_abort("Error allocating arena of size %" U64f " bytes", size);
   }
 
   return a;
 }
 
 U8 *arena_alloc(Arena *a, U64 size, U8 align) {
+  U64 initial_offset = a->offset;
+
   // Align the first byte to the specified alignment
   if (a->offset % align) {
     a->offset += align - (a->offset % align);
   }
 
   U8 *start_pos = a->base_pos + a->offset;
-
   a->offset += size;
 
   if (a->offset > a->capacity) {
-    memory_abort("Attempting to allocate %" U64f " bytes in arena of capacity %" U64f "\n", a->offset,
-                 a->capacity);
+    memory_abort("Allocating %" U64f " more (%" U64f " total) bytes would exceed capacity %" U64f " of arena",
+                 a->offset - initial_offset, a->offset, a->capacity);
   }
 
   return start_pos;

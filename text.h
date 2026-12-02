@@ -86,8 +86,10 @@ U64 string_find_first(String str, String substr);
 // Get the indices of the start of all occurrence of a substring in a string
 LinkNode *string_find_all(Arena *a, String str, String substr);
 
-// Split a string into a linked list of tokens on a given delimiter
+// Split a string into a linked list of tokens on a given delimiter, skipping empty tokens
 LinkNode *string_split(Arena *a, String str, String delimiter);
+// Split a string into a linked list of tokens on a given delimiter, allowing empty tokens
+LinkNode *string_split_with_empty(Arena *a, String str, String delimiter);
 
 // Add a string to the end of a string builder
 void string_builder_add_string(Arena *a, LinkNode *sb_head, String str);

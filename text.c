@@ -47,11 +47,11 @@ String string_init_cstring(const char *cstr) {
 
 String string_init_substring(String str, U64 start, U64 end) {
   if (start > end) {
-    string_abort("Substring start index after end index (%" U64f " > %" U64f ")\n", start, end);
+    string_abort("Substring start index after end index (%" U64f " > %" U64f ")", start, end);
   }
 
   if (end > str.len) {
-    string_abort("Substring end index greater than string length (%" U64f " > %" U64f ")\n", end, str.len);
+    string_abort("Substring end index greater than string length (%" U64f " > %" U64f ")", end, str.len);
   }
 
   return string_init_range(str.str + start, str.str + end);
@@ -352,7 +352,7 @@ LinkNode *string_find_all(Arena *a, String str, String substr) {
   return head;
 }
 
-LinkNode *string_split(Arena *a, String str, String delimiter) {
+static LinkNode *string_split_with_allow_empty(Arena *a, String str, String delimiter, bool allow_empty) {
   LinkNode *head = arena_alloc_single(a, LinkNode);
   linked_list_init(head);
 
@@ -371,8 +371,7 @@ LinkNode *string_split(Arena *a, String str, String delimiter) {
       continue;
     }
 
-    // Don't add empty strings
-    if (r - l > delimiter.len) {
+    if (allow_empty || r - l > delimiter.len) {
       StringNode *node = arena_alloc_single(a, StringNode);
       node->data = string_init_substring(str, l, r - delimiter.len);
       linked_list_push_back(head, &(node->node));
@@ -390,6 +389,13 @@ LinkNode *string_split(Arena *a, String str, String delimiter) {
   }
 
   return head;
+}
+
+LinkNode *string_split(Arena *a, String str, String delimiter) {
+  return string_split_with_allow_empty(a, str, delimiter, false);
+}
+LinkNode *string_split_with_empty(Arena *a, String str, String delimiter) {
+  return string_split_with_allow_empty(a, str, delimiter, true);
 }
 
 void string_builder_add_string(Arena *a, LinkNode *sb_head, String str) {

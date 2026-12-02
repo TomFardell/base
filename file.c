@@ -72,7 +72,7 @@ String file_read(Arena *a, const char *path) {
 }
 
 LinkNode *file_read_lines(Arena *a, const char *path) {
-  return string_split(a, file_read(a, path), string_literal("\n"));
+  return string_split_with_empty(a, file_read(a, path), string_literal("\n"));
 }
 
 static void file_write_with_mode(const char *path, String text, const char *mode) {
